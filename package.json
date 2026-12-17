@@ -1,0 +1,14 @@
+{
+  "name": "vega-to-nuvio-auto-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wraps Vega provider bundles as Nuvio plugins (no AI, no API keys needed)",
+  "scripts": {
+    "sync": "node scripts/sync-all-providers.js",
+    "test": "node scripts/test-bridge.js"
+  },
+  "devDependencies": {
+    "cheerio": "^1.1.0",
+    "esbuild": "^0.25.0"
+  }
+}
