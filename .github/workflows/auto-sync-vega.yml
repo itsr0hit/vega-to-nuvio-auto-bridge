@@ -1,0 +1,40 @@
+name: Auto-Sync All Vega Providers to Nuvio
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync-all:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch & Sync All Zenda-Cross Providers
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-all-providers.js
+
+      - name: Commit and push updated Nuvio plugins & addon registry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add plugin/ addon/ .sync-state.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-sync Vega providers to Nuvio ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No provider changes detected."
+          fi
