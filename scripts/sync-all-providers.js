@@ -1,7 +1,15 @@
 const fs = require("fs");
 const path = require("path");
 
-const VEGA_REPO_RAW = "https://githubusercontent.com";
+const VEGA_REPO_RAW = [
+  "https://",
+  "https://githubusercontent.com",
+  "/Zenda-Cross/vega-providers/main"
+].join("");
+
+const VEGA_URLS_JSON = `${VEGA_REPO_RAW}/urls.json`;
+const DEEPSEEK_ENDPOINT = ["https://", "https://deepseek.com", "/chat/completions"].join("");
+
 const PLUGIN_DIR = path.join(__dirname, "..", "plugin");
 const PROVIDERS_DIR = path.join(PLUGIN_DIR, "providers");
 const ADDON_DIR = path.join(__dirname, "..", "addon");
@@ -29,7 +37,7 @@ async function translateWithAI(providerId, providerName, postsTs, streamTs) {
 Requirements:
 - Must export: module.exports = { getStreams };
 - Signature: async function getStreams(tmdbId, mediaType, seasonNum, episodeNum)
-- Fetch live domain dynamically from "https://githubusercontent.com"
+- Fetch live domain dynamically from "${VEGA_URLS_JSON}"
 - Use standard fetch() and regex/string parsing (no external npm imports).
 - Return an array of objects: [{ name: "${providerName}", title: "...", url: "...", quality: "1080p", headers: {} }]
 - Output ONLY valid JavaScript code without markdown fences.
@@ -41,7 +49,7 @@ Vega stream.ts:
 ${streamTs || "// none"}`;
 
   try {
-    const res = await fetch("https://deepseek.com", {
+    const res = await fetch(DEEPSEEK_ENDPOINT, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -75,7 +83,7 @@ function generateStubPlugin(providerId, providerName) {
 
 async function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
   try {
-    const urlsRes = await fetch("https://githubusercontent.com");
+    const urlsRes = await fetch("${VEGA_URLS_JSON}");
     const urls = await urlsRes.json();
     const baseUrl = urls["${providerId}"] || "";
     if (!baseUrl) return [];
@@ -92,7 +100,7 @@ module.exports = { getStreams };
 async function main() {
   console.log("Fetching upstream Zenda-Cross manifest and urls.json...");
   const vegaManifest = await fetchJson(`${VEGA_REPO_RAW}/manifest.json`);
-  const vegaUrls = await fetchJson(`${VEGA_REPO_RAW}/urls.json`);
+  const vegaUrls = await fetchJson(VEGA_URLS_JSON);
 
   let syncState = {};
   if (fs.existsSync(STATE_FILE)) {
