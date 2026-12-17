@@ -1,5 +1,726 @@
 {
   "name": "Zenda-Cross All Vega Providers (Auto-Synced)",
-  "version": "1.0.0",
-  "scrapers": []
+  "version": "2026.12.17",
+  "scrapers": [
+    {
+      "id": "vega-Zenda-Cross",
+      "name": "Zenda-Cross (Vega)",
+      "version": "1.0.0",
+      "filename": "plugin/providers/Zenda-Cross.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-vega",
+      "name": "VMovies (Vega)",
+      "version": "2.53",
+      "filename": "plugin/providers/vega.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-autoEmbed",
+      "name": "MultiStream (Vega)",
+      "version": "3.12",
+      "filename": "plugin/providers/autoEmbed.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-cncverse",
+      "name": "CNCVerse (Vega)",
+      "version": "1.9",
+      "filename": "plugin/providers/cncverse.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-drive",
+      "name": "MoviesDrive (Vega)",
+      "version": "2.30",
+      "filename": "plugin/providers/drive.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-multi",
+      "name": "MultiMovies (Vega)",
+      "version": "1.5",
+      "filename": "plugin/providers/multi.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-4khdhub",
+      "name": "4khdHub (Vega)",
+      "version": "2.21",
+      "filename": "plugin/providers/4khdhub.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-1cinevood",
+      "name": "Cinewood (Vega)",
+      "version": "1.38",
+      "filename": "plugin/providers/1cinevood.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-world4u",
+      "name": "World4uFree (Vega)",
+      "version": "1.8",
+      "filename": "plugin/providers/world4u.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-katmovies",
+      "name": "KatMoviesHd (Vega)",
+      "version": "1.40",
+      "filename": "plugin/providers/katmovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-mod",
+      "name": "MoviesMod (Vega)",
+      "version": "2.14",
+      "filename": "plugin/providers/mod.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-uhd",
+      "name": "UHDMovies (Vega)",
+      "version": "2.2",
+      "filename": "plugin/providers/uhd.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-protonMovies",
+      "name": "ProtonMovies (Vega)",
+      "version": "1.7",
+      "filename": "plugin/providers/protonMovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-cinemaLuxe",
+      "name": "CinemaLuxe (Vega)",
+      "version": "1.21",
+      "filename": "plugin/providers/cinemaLuxe.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-filmyfly",
+      "name": "FilmyFly (Vega)",
+      "version": "1.10",
+      "filename": "plugin/providers/filmyfly.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-movieBox",
+      "name": "MovieBox App (Vega)",
+      "version": "2.5",
+      "filename": "plugin/providers/movieBox.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-movieBoxWeb",
+      "name": "MovieBox Web (Vega)",
+      "version": "2.15",
+      "filename": "plugin/providers/movieBoxWeb.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-gokuHD",
+      "name": "GokuHD (Vega)",
+      "version": "1.7",
+      "filename": "plugin/providers/gokuHD.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-dramacool",
+      "name": "DramaCool (Vega)",
+      "version": "1.4",
+      "filename": "plugin/providers/dramacool.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-mkvDrama",
+      "name": "MKVDrama (Vega)",
+      "version": "1.74",
+      "filename": "plugin/providers/mkvDrama.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-eonMovies",
+      "name": "EonMovies (Vega)",
+      "version": "1.18",
+      "filename": "plugin/providers/eonMovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-movies4u",
+      "name": "Movies4U (Vega)",
+      "version": "1.33",
+      "filename": "plugin/providers/movies4u.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-kmMovies",
+      "name": "KmMovies (Vega)",
+      "version": "2.35",
+      "filename": "plugin/providers/kmMovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-zeefliz",
+      "name": "Zeefliz (Vega)",
+      "version": "1.41",
+      "filename": "plugin/providers/zeefliz.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-katMovieFix",
+      "name": "KatMovieFix (Vega)",
+      "version": "1.18",
+      "filename": "plugin/providers/katMovieFix.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-ringz",
+      "name": "Ringz (Vega)",
+      "version": "1.2",
+      "filename": "plugin/providers/ringz.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-netflixMirror",
+      "name": "NetflixMirror (Vega)",
+      "version": "2.13",
+      "filename": "plugin/providers/netflixMirror.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-primeMirror",
+      "name": "PrimeMirror (Vega)",
+      "version": "2.12",
+      "filename": "plugin/providers/primeMirror.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-disneyMirror",
+      "name": "DisneyMirror (Vega)",
+      "version": "2.4",
+      "filename": "plugin/providers/disneyMirror.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-hdhub4u",
+      "name": "HdHub4u (Vega)",
+      "version": "2.30",
+      "filename": "plugin/providers/hdhub4u.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-ogomovies",
+      "name": "Ogomovies (Vega)",
+      "version": "1.1",
+      "filename": "plugin/providers/ogomovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-a111477",
+      "name": "A.111477 (Vega)",
+      "version": "1.8",
+      "filename": "plugin/providers/a111477.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-vadapav",
+      "name": "VadaPav (Vega)",
+      "version": "1.1",
+      "filename": "plugin/providers/vadapav.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-moviesApi",
+      "name": "MoviesApi (Vega)",
+      "version": "1.1",
+      "filename": "plugin/providers/moviesApi.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-moviezwap",
+      "name": "MoviezWap (Vega)",
+      "version": "1.4",
+      "filename": "plugin/providers/moviezwap.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-showbox",
+      "name": "ShowBox (Vega)",
+      "version": "1.8",
+      "filename": "plugin/providers/showbox.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-ridoMovies",
+      "name": "RidoMovies (Vega)",
+      "version": "1.4",
+      "filename": "plugin/providers/ridoMovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-flixhq",
+      "name": "FlixHQ (Vega)",
+      "version": "1.1",
+      "filename": "plugin/providers/flixhq.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-primewire",
+      "name": "Primewire (Vega)",
+      "version": "1.4",
+      "filename": "plugin/providers/primewire.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-hiAnime",
+      "name": "HiAnime (Vega)",
+      "version": "1.2",
+      "filename": "plugin/providers/hiAnime.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-animetsu",
+      "name": "Animetsu (Vega)",
+      "version": "1.10",
+      "filename": "plugin/providers/animetsu.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-tokyoInsider",
+      "name": "TokyoInsider (Vega)",
+      "version": "1.1",
+      "filename": "plugin/providers/tokyoInsider.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-kissKh",
+      "name": "KissKh (Vega)",
+      "version": "1.5",
+      "filename": "plugin/providers/kissKh.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-dooflix",
+      "name": "Dooflix (Vega)",
+      "version": "1.5",
+      "filename": "plugin/providers/dooflix.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-luxMovies",
+      "name": "RogMovies (Vega)",
+      "version": "2.37",
+      "filename": "plugin/providers/luxMovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-topmovies",
+      "name": "TopMovies (Vega)",
+      "version": "1.18",
+      "filename": "plugin/providers/topmovies.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-guardahd",
+      "name": "GuardaHD (Vega)",
+      "version": "2.0",
+      "filename": "plugin/providers/guardahd.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-skyMovieHD",
+      "name": "SkyMovieHD (Vega)",
+      "version": "1.18",
+      "filename": "plugin/providers/skyMovieHD.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-Joya9tv",
+      "name": "Joya9tv (Vega)",
+      "version": "1.20",
+      "filename": "plugin/providers/Joya9tv.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-uniquestream",
+      "name": "AnimeStream (Vega)",
+      "version": "1.2",
+      "filename": "plugin/providers/uniquestream.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-torrentio",
+      "name": "Torrentio (Vega)",
+      "version": "1.21",
+      "filename": "plugin/providers/torrentio.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-cinefreak",
+      "name": "CineFreak (Vega)",
+      "version": "1.99",
+      "filename": "plugin/providers/cinefreak.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-anikoto",
+      "name": "Anikoto (Vega)",
+      "version": "2.3",
+      "filename": "plugin/providers/anikoto.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-kickAssAnime",
+      "name": "KickAssAnime (Vega)",
+      "version": "1.6",
+      "filename": "plugin/providers/kickAssAnime.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-animesub",
+      "name": "AnimeSub+ (Vega)",
+      "version": "1.8",
+      "filename": "plugin/providers/animesub.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-everything",
+      "name": "Everything (Vega)",
+      "version": "1.6",
+      "filename": "plugin/providers/everything.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-castle",
+      "name": "Castle TV (Vega)",
+      "version": "1.2",
+      "filename": "plugin/providers/castle.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-animesalt",
+      "name": "AnimeSalt (Vega)",
+      "version": "1.3",
+      "filename": "plugin/providers/animesalt.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-animeworld",
+      "name": "AnimeWorld (Vega)",
+      "version": "1.0",
+      "filename": "plugin/providers/animeworld.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-movielinkdb",
+      "name": "MovieLinkBD (Vega)",
+      "version": "1.02",
+      "filename": "plugin/providers/movielinkdb.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-mxplayer",
+      "name": "MX Player (Vega)",
+      "version": "1.3",
+      "filename": "plugin/providers/mxplayer.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-youtube",
+      "name": "YouTube (Vega)",
+      "version": "1.4",
+      "filename": "plugin/providers/youtube.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-kartoons",
+      "name": "Kartoons (Vega)",
+      "version": "1.11",
+      "filename": "plugin/providers/kartoons.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-1flex",
+      "name": "1Flex (Vega)",
+      "version": "1.1.1",
+      "filename": "plugin/providers/1flex.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-internetArchive",
+      "name": "Internet Archive (Vega)",
+      "version": "1.2",
+      "filename": "plugin/providers/internetArchive.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-rareanimes",
+      "name": "Rareanimes (Vega)",
+      "version": "1.1",
+      "filename": "plugin/providers/rareanimes.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-durbinLive",
+      "name": "DurbinLive (Vega)",
+      "version": "1.4",
+      "filename": "plugin/providers/durbinLive.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-liveTgTv",
+      "name": "LiveTG TV (Vega)",
+      "version": "1.6",
+      "filename": "plugin/providers/liveTgTv.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-aniDream",
+      "name": "AniDream (Vega)",
+      "version": "1.5",
+      "filename": "plugin/providers/aniDream.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-extraflix",
+      "name": "ExtraFlix (Vega)",
+      "version": "1.0",
+      "filename": "plugin/providers/extraflix.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-kartoons2",
+      "name": "Kartoons2 (Vega)",
+      "version": "1.01",
+      "filename": "plugin/providers/kartoons2.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    },
+    {
+      "id": "vega-liveTv",
+      "name": "Live TV (Vega)",
+      "version": "1.1",
+      "filename": "plugin/providers/liveTv.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ]
+    }
+  ]
 }

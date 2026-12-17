@@ -1,4 +1,884 @@
 {
-  "updatedAt": null,
-  "providers": []
+  "updatedAt": "2026-12-17T10:13:10.510Z",
+  "providers": [
+    {
+      "id": "Zenda-Cross",
+      "name": "Zenda-Cross",
+      "version": "1.0.0",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/Zenda-Cross.js"
+    },
+    {
+      "id": "vega",
+      "name": "VMovies",
+      "version": "2.53",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/vega.js"
+    },
+    {
+      "id": "autoEmbed",
+      "name": "MultiStream",
+      "version": "3.12",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/autoEmbed.js"
+    },
+    {
+      "id": "cncverse",
+      "name": "CNCVerse",
+      "version": "1.9",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/cncverse.js"
+    },
+    {
+      "id": "drive",
+      "name": "MoviesDrive",
+      "version": "2.30",
+      "domain": {
+        "name": "moviesDrive",
+        "url": "https://new6.moviesdrive.cyou/"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/drive.js"
+    },
+    {
+      "id": "multi",
+      "name": "MultiMovies",
+      "version": "1.5",
+      "domain": {
+        "name": "multimovies",
+        "url": "https://m1.multimovies.bar"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/multi.js"
+    },
+    {
+      "id": "4khdhub",
+      "name": "4khdHub",
+      "version": "2.21",
+      "domain": {
+        "name": "4khdhub",
+        "url": "https://4khdhub.lol"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/4khdhub.js"
+    },
+    {
+      "id": "1cinevood",
+      "name": "Cinewood",
+      "version": "1.38",
+      "domain": {
+        "name": "cinewood",
+        "url": "https://new3.cinevood.plus"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/1cinevood.js"
+    },
+    {
+      "id": "world4u",
+      "name": "World4uFree",
+      "version": "1.8",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/world4u.js"
+    },
+    {
+      "id": "katmovies",
+      "name": "KatMoviesHd",
+      "version": "1.40",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/katmovies.js"
+    },
+    {
+      "id": "mod",
+      "name": "MoviesMod",
+      "version": "2.14",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/mod.js"
+    },
+    {
+      "id": "uhd",
+      "name": "UHDMovies",
+      "version": "2.2",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/uhd.js"
+    },
+    {
+      "id": "protonMovies",
+      "name": "ProtonMovies",
+      "version": "1.7",
+      "domain": {
+        "name": "protonMovies",
+        "url": "https://m.protonmovies.space"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/protonMovies.js"
+    },
+    {
+      "id": "cinemaLuxe",
+      "name": "CinemaLuxe",
+      "version": "1.21",
+      "domain": {
+        "name": "cinemaLuxe",
+        "url": "https://cinemalux.cyou"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/cinemaLuxe.js"
+    },
+    {
+      "id": "filmyfly",
+      "name": "FilmyFly",
+      "version": "1.10",
+      "domain": {
+        "name": "flimyfly",
+        "url": "https://filmyfiy.co.in"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/filmyfly.js"
+    },
+    {
+      "id": "movieBox",
+      "name": "MovieBox App",
+      "version": "2.5",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/movieBox.js"
+    },
+    {
+      "id": "movieBoxWeb",
+      "name": "MovieBox Web",
+      "version": "2.15",
+      "domain": {
+        "name": "MovieBox Web",
+        "url": "https://officialmoviebox.com"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/movieBoxWeb.js"
+    },
+    {
+      "id": "gokuHD",
+      "name": "GokuHD",
+      "version": "1.7",
+      "domain": {
+        "name": "GokuHD",
+        "url": "https://gokuhd.my"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/gokuHD.js"
+    },
+    {
+      "id": "dramacool",
+      "name": "DramaCool",
+      "version": "1.4",
+      "domain": {
+        "name": "DramaCool",
+        "url": "https://asianc.id"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/dramacool.js"
+    },
+    {
+      "id": "mkvDrama",
+      "name": "MKVDrama",
+      "version": "1.74",
+      "domain": {
+        "name": "MKVDrama",
+        "url": "https://mkvdrama.net"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/mkvDrama.js"
+    },
+    {
+      "id": "eonMovies",
+      "name": "EonMovies",
+      "version": "1.18",
+      "domain": {
+        "name": "EonMovies",
+        "url": "https://new4.eonmovies.click"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/eonMovies.js"
+    },
+    {
+      "id": "movies4u",
+      "name": "Movies4U",
+      "version": "1.33",
+      "domain": {
+        "name": "movies4u",
+        "url": "https://movies4u.fly"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/movies4u.js"
+    },
+    {
+      "id": "kmMovies",
+      "name": "KmMovies",
+      "version": "2.35",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/kmMovies.js"
+    },
+    {
+      "id": "zeefliz",
+      "name": "Zeefliz",
+      "version": "1.41",
+      "domain": {
+        "name": "zeefliz",
+        "url": "https://zeefliz2.xyz"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/zeefliz.js"
+    },
+    {
+      "id": "katMovieFix",
+      "name": "KatMovieFix",
+      "version": "1.18",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/katMovieFix.js"
+    },
+    {
+      "id": "ringz",
+      "name": "Ringz",
+      "version": "1.2",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/ringz.js"
+    },
+    {
+      "id": "netflixMirror",
+      "name": "NetflixMirror",
+      "version": "2.13",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/netflixMirror.js"
+    },
+    {
+      "id": "primeMirror",
+      "name": "PrimeMirror",
+      "version": "2.12",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/primeMirror.js"
+    },
+    {
+      "id": "disneyMirror",
+      "name": "DisneyMirror",
+      "version": "2.4",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/disneyMirror.js"
+    },
+    {
+      "id": "hdhub4u",
+      "name": "HdHub4u",
+      "version": "2.30",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/hdhub4u.js"
+    },
+    {
+      "id": "ogomovies",
+      "name": "Ogomovies",
+      "version": "1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/ogomovies.js"
+    },
+    {
+      "id": "a111477",
+      "name": "A.111477",
+      "version": "1.8",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/a111477.js"
+    },
+    {
+      "id": "vadapav",
+      "name": "VadaPav",
+      "version": "1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/vadapav.js"
+    },
+    {
+      "id": "moviesApi",
+      "name": "MoviesApi",
+      "version": "1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/moviesApi.js"
+    },
+    {
+      "id": "moviezwap",
+      "name": "MoviezWap",
+      "version": "1.4",
+      "domain": {
+        "name": "moviezwap",
+        "url": "https://www.moviezwap.eat/"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/moviezwap.js"
+    },
+    {
+      "id": "showbox",
+      "name": "ShowBox",
+      "version": "1.8",
+      "domain": {
+        "name": "showbox",
+        "url": "https://www.showbox.media"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/showbox.js"
+    },
+    {
+      "id": "ridoMovies",
+      "name": "RidoMovies",
+      "version": "1.4",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/ridoMovies.js"
+    },
+    {
+      "id": "flixhq",
+      "name": "FlixHQ",
+      "version": "1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/flixhq.js"
+    },
+    {
+      "id": "primewire",
+      "name": "Primewire",
+      "version": "1.4",
+      "domain": {
+        "name": "primewire",
+        "url": "https://primewire.pw"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/primewire.js"
+    },
+    {
+      "id": "hiAnime",
+      "name": "HiAnime",
+      "version": "1.2",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/hiAnime.js"
+    },
+    {
+      "id": "animetsu",
+      "name": "Animetsu",
+      "version": "1.10",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/animetsu.js"
+    },
+    {
+      "id": "tokyoInsider",
+      "name": "TokyoInsider",
+      "version": "1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/tokyoInsider.js"
+    },
+    {
+      "id": "kissKh",
+      "name": "KissKh",
+      "version": "1.5",
+      "domain": {
+        "name": "kissKh",
+        "url": "https://kisskh.is"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/kissKh.js"
+    },
+    {
+      "id": "dooflix",
+      "name": "Dooflix",
+      "version": "1.5",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/dooflix.js"
+    },
+    {
+      "id": "luxMovies",
+      "name": "RogMovies",
+      "version": "2.37",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/luxMovies.js"
+    },
+    {
+      "id": "topmovies",
+      "name": "TopMovies",
+      "version": "1.18",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/topmovies.js"
+    },
+    {
+      "id": "guardahd",
+      "name": "GuardaHD",
+      "version": "2.0",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/guardahd.js"
+    },
+    {
+      "id": "skyMovieHD",
+      "name": "SkyMovieHD",
+      "version": "1.18",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/skyMovieHD.js"
+    },
+    {
+      "id": "Joya9tv",
+      "name": "Joya9tv",
+      "version": "1.20",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/Joya9tv.js"
+    },
+    {
+      "id": "uniquestream",
+      "name": "AnimeStream",
+      "version": "1.2",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/uniquestream.js"
+    },
+    {
+      "id": "torrentio",
+      "name": "Torrentio",
+      "version": "1.21",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/torrentio.js"
+    },
+    {
+      "id": "cinefreak",
+      "name": "CineFreak",
+      "version": "1.99",
+      "domain": {
+        "name": "CineFreak",
+        "url": "https://cinefreak.net"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/cinefreak.js"
+    },
+    {
+      "id": "anikoto",
+      "name": "Anikoto",
+      "version": "2.3",
+      "domain": {
+        "name": "anikoto",
+        "url": "https://anikototv.bz"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/anikoto.js"
+    },
+    {
+      "id": "kickAssAnime",
+      "name": "KickAssAnime",
+      "version": "1.6",
+      "domain": {
+        "name": "kickAssAnime",
+        "url": "https://kaa.lt"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/kickAssAnime.js"
+    },
+    {
+      "id": "animesub",
+      "name": "AnimeSub+",
+      "version": "1.8",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/animesub.js"
+    },
+    {
+      "id": "everything",
+      "name": "Everything",
+      "version": "1.6",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/everything.js"
+    },
+    {
+      "id": "castle",
+      "name": "Castle TV",
+      "version": "1.2",
+      "domain": {
+        "name": "Castle TV",
+        "url": "https://api.hlowb.com"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/castle.js"
+    },
+    {
+      "id": "animesalt",
+      "name": "AnimeSalt",
+      "version": "1.3",
+      "domain": {
+        "name": "animesalt",
+        "url": "https://animesalt.in"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/animesalt.js"
+    },
+    {
+      "id": "animeworld",
+      "name": "AnimeWorld",
+      "version": "1.0",
+      "domain": {
+        "name": "animeworld",
+        "url": "https://watchanimeworld.one"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/animeworld.js"
+    },
+    {
+      "id": "movielinkdb",
+      "name": "MovieLinkBD",
+      "version": "1.02",
+      "domain": {
+        "name": "movielinkbd",
+        "url": "http://movielinkbd.tv"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/movielinkdb.js"
+    },
+    {
+      "id": "mxplayer",
+      "name": "MX Player",
+      "version": "1.3",
+      "domain": {
+        "name": "mxplayer",
+        "url": "https://www.mxplayer.in"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/mxplayer.js"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "version": "1.4",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/youtube.js"
+    },
+    {
+      "id": "kartoons",
+      "name": "Kartoons",
+      "version": "1.11",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/kartoons.js"
+    },
+    {
+      "id": "1flex",
+      "name": "1Flex",
+      "version": "1.1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/1flex.js"
+    },
+    {
+      "id": "internetArchive",
+      "name": "Internet Archive",
+      "version": "1.2",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/internetArchive.js"
+    },
+    {
+      "id": "rareanimes",
+      "name": "Rareanimes",
+      "version": "1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/rareanimes.js"
+    },
+    {
+      "id": "durbinLive",
+      "name": "DurbinLive",
+      "version": "1.4",
+      "domain": {
+        "name": "DurbinLive",
+        "url": "https://durbinlive.live"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/durbinLive.js"
+    },
+    {
+      "id": "liveTgTv",
+      "name": "LiveTG TV",
+      "version": "1.6",
+      "domain": {
+        "name": "LiveTG TV",
+        "url": "https://livetgtv.lovable.app"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/liveTgTv.js"
+    },
+    {
+      "id": "aniDream",
+      "name": "AniDream",
+      "version": "1.5",
+      "domain": {
+        "name": "AniDream",
+        "url": "https://anidream.to"
+      },
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/aniDream.js"
+    },
+    {
+      "id": "extraflix",
+      "name": "ExtraFlix",
+      "version": "1.0",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/extraflix.js"
+    },
+    {
+      "id": "kartoons2",
+      "name": "Kartoons2",
+      "version": "1.01",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/kartoons2.js"
+    },
+    {
+      "id": "liveTv",
+      "name": "Live TV",
+      "version": "1.1",
+      "domain": null,
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "rawPluginUrl": "plugin/providers/liveTv.js"
+    }
+  ]
 }
