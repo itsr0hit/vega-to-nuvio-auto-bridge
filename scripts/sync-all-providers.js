@@ -1,25 +1,24 @@
 const fs = require("fs");
 const path = require("path");
 
-const VEGA_RAW_BASE = "https://raw.githubusercontent.com/Zenda-Cross/vega-providers/main";
-const STATE_FILE = path.join(__dirname, "..", ".sync-state.json");
+const VEGA_REPO_RAW = "https://githubusercontent.com";
 const PLUGIN_DIR = path.join(__dirname, "..", "plugin");
 const PROVIDERS_DIR = path.join(PLUGIN_DIR, "providers");
 const ADDON_DIR = path.join(__dirname, "..", "addon");
+const STATE_FILE = path.join(__dirname, "..", ".sync-state.json");
 
 fs.mkdirSync(PROVIDERS_DIR, { recursive: true });
 fs.mkdirSync(ADDON_DIR, { recursive: true });
 
 async function fetchJson(url) {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
   return res.json();
 }
 
 async function fetchText(url) {
   const res = await fetch(url);
-  if (!res.ok) return null;
-  return res.text();
+  return res.ok ? res.text() : null;
 }
 
 async function translateWithAI(providerId, providerName, postsTs, streamTs) {
@@ -30,7 +29,7 @@ async function translateWithAI(providerId, providerName, postsTs, streamTs) {
 Requirements:
 - Must export: module.exports = { getStreams };
 - Signature: async function getStreams(tmdbId, mediaType, seasonNum, episodeNum)
-- Fetch live domain dynamically from "https://raw.githubusercontent.com/Zenda-Cross/vega-providers/main/urls.json" using key "${providerId}"
+- Fetch live domain dynamically from "https://githubusercontent.com"
 - Use standard fetch() and regex/string parsing (no external npm imports).
 - Return an array of objects: [{ name: "${providerName}", title: "...", url: "...", quality: "1080p", headers: {} }]
 - Output ONLY valid JavaScript code without markdown fences.
@@ -42,7 +41,7 @@ Vega stream.ts:
 ${streamTs || "// none"}`;
 
   try {
-    const res = await fetch("https://api.deepseek.com/chat/completions", {
+    const res = await fetch("https://deepseek.com", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -65,22 +64,23 @@ ${streamTs || "// none"}`;
     code = code.replace(/^```(?:javascript|js)?\n?/i, "").replace(/```$/i, "").trim();
     return code.includes("getStreams") ? code : null;
   } catch (err) {
-    console.error(`DeepSeek translation failed for ${providerId}:`, err.message);
+    console.error(`AI translation failed for ${providerId}:`, err.message);
     return null;
   }
 }
 
-function buildFallbackStub(providerId, providerName) {
+function generateStubPlugin(providerId, providerName) {
   return `// Auto-synced stub for ${providerName} (${providerId})
-const VEGA_URLS = "https://raw.githubusercontent.com/Zenda-Cross/vega-providers/main/urls.json";
+// Add DEEPSEEK_API_KEY in GitHub Secrets for automatic scraper translation.
 
 async function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
   try {
-    const urls = await (await fetch(VEGA_URLS)).json();
+    const urlsRes = await fetch("https://githubusercontent.com");
+    const urls = await urlsRes.json();
     const baseUrl = urls["${providerId}"] || "";
     if (!baseUrl) return [];
     return [];
-  } catch (e) {
+  } catch (err) {
     return [];
   }
 }
@@ -90,87 +90,89 @@ module.exports = { getStreams };
 }
 
 async function main() {
-  console.log("Fetching upstream Zenda-Cross/vega-providers manifest...");
-  const vegaManifest = await fetchJson(`${VEGA_RAW_BASE}/manifest.json`);
-  const vegaUrls = await fetchJson(`${VEGA_RAW_BASE}/urls.json`);
+  console.log("Fetching upstream Zenda-Cross manifest and urls.json...");
+  const vegaManifest = await fetchJson(`${VEGA_REPO_RAW}/manifest.json`);
+  const vegaUrls = await fetchJson(`${VEGA_REPO_RAW}/urls.json`);
 
-  const providerList = Array.isArray(vegaManifest)
-    ? vegaManifest
-    : vegaManifest.providers || Object.values(vegaManifest);
-
-  let prevState = {};
+  let syncState = {};
   if (fs.existsSync(STATE_FILE)) {
-    prevState = JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
+    syncState = JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
   }
 
-  const nextState = {};
-  const nuvioScrapers = [];
-  const addonRegistry = [];
-
-  for (const item of providerList) {
-    const id = item.value || item.id || item.name;
-    if (!id) continue;
-
-    const name = item.display_name || item.name || id;
-    const version = item.version || "1.0.0";
-    const type = (item.type || "").toLowerCase();
-    const supportedTypes = type === "movie" ? ["movie"] : type === "series" ? ["tv"] : ["movie", "tv"];
-
-    const postsTs = await fetchText(`${VEGA_RAW_BASE}/providers/${id}/posts.ts`);
-    const streamTs = await fetchText(`${VEGA_RAW_BASE}/providers/${id}/stream.ts`);
-    const codeSignature = `${version}:${(postsTs || "").length}:${(streamTs || "").length}`;
-
-    nextState[id] = codeSignature;
-    const targetFile = path.join(PROVIDERS_DIR, `${id}.js`);
-    const isUpdated = prevState[id] !== codeSignature || !fs.existsSync(targetFile);
-
-    if (isUpdated) {
-      console.log(`Syncing new/updated provider: ${name} (${id}) v${version}`);
-      const aiCode = await translateWithAI(id, name, postsTs, streamTs);
-      const finalCode = aiCode || buildFallbackStub(id, name);
-      fs.writeFileSync(targetFile, finalCode, "utf8");
-    }
-
-    nuvioScrapers.push({
-      id: `vega-${id}`,
-      name: `${name} (Vega)`,
-      version,
-      filename: `plugin/providers/${id}.js`,
-      supportedTypes
-    });
-
-    addonRegistry.push({
-      id,
-      name,
-      version,
-      domain: vegaUrls[id] || null,
-      supportedTypes,
-      rawPluginUrl: `plugin/providers/${id}.js`
-    });
-  }
-
-  const nuvioPluginManifest = {
+  const nuvioManifest = {
+    id: "zenda-cross-vega-bridge",
     name: "Zenda-Cross All Vega Providers (Auto-Synced)",
     version: new Date().toISOString().slice(0, 10).replace(/-/g, "."),
-    scrapers: nuvioScrapers
+    scrapers: []
   };
+
+  const addonRegistry = {
+    updatedAt: new Date().toISOString(),
+    domains: vegaUrls,
+    providers: []
+  };
+
+  for (const item of vegaManifest) {
+    const id = item.value || item.id;
+    const displayName = item.display_name || item.name || id;
+    const version = item.version || "1.0.0";
+    if (!id) continue;
+
+    const providerFilePath = path.join(PROVIDERS_DIR, `${id}.js`);
+    const postsTs = await fetchText(`${VEGA_REPO_RAW}/providers/${id}/posts.ts`);
+    const streamTs = await fetchText(`${VEGA_REPO_RAW}/providers/${id}/stream.ts`);
+    const sourceFingerprint = `${version}:${(postsTs || "").length}:${(streamTs || "").length}`;
+
+    const needsUpdate =
+      !fs.existsSync(providerFilePath) || syncState[id] !== sourceFingerprint;
+
+    if (needsUpdate) {
+      console.log(`Syncing provider: ${displayName} (${id})...`);
+      const translatedCode = await translateWithAI(id, displayName, postsTs, streamTs);
+      const finalCode = translatedCode || generateStubPlugin(id, displayName);
+      fs.writeFileSync(providerFilePath, finalCode, "utf8");
+      syncState[id] = sourceFingerprint;
+    } else {
+      console.log(`Skipping unchanged provider: ${displayName} (${id})`);
+    }
+
+    nuvioManifest.scrapers.push({
+      id: `vega-${id}`,
+      name: `${displayName} (Vega)`,
+      description: `${displayName} synced from Zenda-Cross`,
+      version: version,
+      author: "Zenda-Cross / Auto-Bridge",
+      filename: `providers/${id}.js`,
+      supportedTypes: ["movie", "tv"],
+      enabled: true,
+      formats: ["mp4", "mkv"],
+      supportsExternalPlayer: true
+    });
+
+    addonRegistry.providers.push({
+      id,
+      name: displayName,
+      version,
+      domain: vegaUrls[id] || null
+    });
+  }
+
   fs.writeFileSync(
     path.join(PLUGIN_DIR, "manifest.json"),
-    JSON.stringify(nuvioPluginManifest, null, 2),
+    JSON.stringify(nuvioManifest, null, 2),
     "utf8"
   );
-
   fs.writeFileSync(
     path.join(ADDON_DIR, "providers-registry.json"),
-    JSON.stringify({ updatedAt: new Date().toISOString(), providers: addonRegistry }, null, 2),
+    JSON.stringify(addonRegistry, null, 2),
     "utf8"
   );
+  fs.writeFileSync(STATE_FILE, JSON.stringify(syncState, null, 2), "utf8");
 
-  fs.writeFileSync(STATE_FILE, JSON.stringify(nextState, null, 2), "utf8");
-  console.log(`Done! Synced ${nuvioScrapers.length} providers.`);
+  console.log(`Completed! Total providers synced: ${nuvioManifest.scrapers.length}`);
 }
 
 main().catch((err) => {
-  console.error(err);
+  console.error("Fatal sync error:", err);
   process.exit(1);
 });
